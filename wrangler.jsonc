@@ -4,6 +4,11 @@
   // No Worker code, no server, no database — just the static files in this folder.
   "name": "roi-calculator",
   "compatibility_date": "2026-12-04",
+  // Keep the *.workers.dev URL for now (used for testing). At go-live, once the
+  // custom domain is attached, this can be set to false.
+  "workers_dev": true,
+  // Per-version preview URLs on deploy. Set explicitly to silence the build warning.
+  "preview_urls": true,
   "assets": {
     "directory": "./public",
     // Every unknown path returns index.html so /?#r=... share links resolve.
