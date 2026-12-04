@@ -2,203 +2,235 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Culture Shift ROI Calculator - Workplace Harassment Cost Analysis</title>
 <meta name="description" content="Calculate the financial impact of workplace harassment, bullying and discrimination.">
 <meta property="og:title" content="Culture Shift ROI Calculator">
 <meta property="og:description" content="Calculate the hidden costs of workplace harassment and your potential ROI from Culture Shift">
 <meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
 <style>
-/* CONFIG — fill these two public IDs before deploying (same pair the marketing site uses).
-   They are safe in client code: HubSpot Forms submissions are public by design. */
-/* See the <script> CONFIG block below. */
-
 :root{
-  --ink:#383351; --muted:#6a6482; --line:#e7e5ee; --field:#d1d5db;
-  --purple:#7268CA; --purple-d:#5a50b0; --pink:#ff4d8d; --blue:#5b8cff;
-  --bg:#ffffff; --soft:#f7f6fb;
+  --ink:#383351; --muted:#6f6a86; --line:#e7e5ee; --field:#d1d5db;
+  --purple:#7268CA; --purple-d:#5f54b8; --grey:#f6f5fa; --bg:#ffffff;
 }
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px}
+html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "DM Sans",system-ui,-apple-system,sans-serif;overflow-x:clip}
 h1,h2,h3{margin:0;font-weight:700;line-height:1.1}
-a{color:var(--purple);font-weight:700}
+a{color:var(--purple);font-weight:600;text-decoration:none}
+a:hover{text-decoration:underline}
 .wrap{max-width:1200px;margin:0 auto;padding:0 clamp(16px,4vw,32px)}
-header.top{position:relative;z-index:20}
-.topbar{display:flex;justify-content:space-between;align-items:center;padding:16px 0}
-.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;color:var(--ink);text-decoration:none}
-.brand .dot{width:26px;height:26px;border-radius:7px;background:linear-gradient(135deg,var(--pink),var(--blue))}
-.navbtn{background:none;border:0;color:var(--ink);font:500 15px "DM Sans",sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-height:44px}
-.navbtn:hover{opacity:.8}
-button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--purple);outline-offset:2px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+button{font-family:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--purple);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
-/* ---- form view ---- */
-.hero{position:relative;min-height:calc(100vh - 88px);display:flex;align-items:center;padding:40px 0}
-.hero .glow{position:absolute;inset:-20% -10% auto auto;width:70%;height:120%;z-index:0;filter:blur(60px);opacity:.5;
-  background:radial-gradient(45% 45% at 70% 30%,var(--pink) 0,transparent 70%),radial-gradient(45% 45% at 40% 60%,var(--blue) 0,transparent 70%)}
-.cols{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,486px) minmax(0,486px);gap:48px;justify-content:center;align-items:center}
-@media(max-width:980px){.cols{grid-template-columns:minmax(0,1fr);max-width:486px;margin:0 auto}}
-.lead h1{font-size:clamp(32px,5vw,48px);margin-bottom:20px}
-.lead p{font-size:17px;line-height:1.5;margin:0 0 16px}
-.card{background:#fff;border-radius:8px;padding:clamp(24px,3vw,32px);box-shadow:0 20px 25px -5px rgba(0,0,0,.1),0 10px 10px -5px rgba(0,0,0,.04)}
-.card h2{font-size:22px;font-weight:600;margin-bottom:20px}
-label.fl{display:block;font-size:14px;font-weight:500;margin:0 0 8px}
-.field{width:100%;padding:12px 14px;border:1px solid var(--field);border-radius:8px;font:16px "DM Sans",sans-serif;color:var(--ink);background:#fff;min-height:48px}
-.sel{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23383351' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
-.fg{margin-bottom:20px}
+/* header */
+.top{position:relative;z-index:20}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:20px 0;gap:16px}
+.logo{height:38px;width:auto;display:block}
+.topnav{display:flex;align-items:center;gap:18px}
+.pill{display:inline-flex;align-items:center;justify-content:center;height:52px;padding:0 30px;border-radius:26px;background:var(--purple);color:#fff;font-weight:600;font-size:16px;border:0;white-space:nowrap}
+.pill:hover{background:var(--purple-d);text-decoration:none;color:#fff}
+.pill.block{width:100%}
+.ghostlink{background:none;border:0;color:var(--ink);font-weight:500;font-size:15px;display:inline-flex;align-items:center;gap:7px}
+.ghostlink:hover{opacity:.75}
+
+/* ---------- form view ---------- */
+.hero{position:relative;min-height:calc(100vh - 82px);display:flex;align-items:center;padding:24px 0 56px}
+.glow{position:absolute;z-index:0;top:50%;left:50%;transform:translate(-20%,-50%);width:min(1500px,120%);max-width:none;pointer-events:none;user-select:none}
+.cols{position:relative;z-index:1;width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,486px);gap:clamp(24px,5vw,72px);align-items:center}
+@media(max-width:940px){.cols{grid-template-columns:minmax(0,1fr);max-width:520px;margin:0 auto}.glow{opacity:.85}}
+.lead h1{font-size:clamp(40px,6vw,64px);letter-spacing:-.01em;margin-bottom:22px}
+.lead p{font-size:clamp(18px,2.2vw,22px);line-height:1.5;color:var(--ink);max-width:22ch;margin:0}
+@media(max-width:940px){.lead p{max-width:40ch}}
+.card{background:#fff;border-radius:10px;padding:clamp(24px,3vw,34px);box-shadow:0 24px 60px -18px rgba(56,51,81,.28),0 8px 20px -12px rgba(56,51,81,.18)}
+.card h2{font-size:24px;font-weight:700;margin-bottom:22px}
+.fg{margin-bottom:18px}
+label.fl{display:block;font-size:14px;font-weight:500;margin:0 0 7px}
+.field{width:100%;height:48px;padding:0 14px;border:1px solid var(--field);border-radius:6px;font:16px "DM Sans",sans-serif;color:var(--ink);background:#fff}
+.field::placeholder{color:#9b97ab}
+select.field{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='8' viewBox='0 0 14 8' fill='none'%3E%3Cpath d='M13.27 1.68 7.3 7.4a.73.73 0 0 1-1.06 0L.24 1.68A.74.74 0 0 1 1.27.59L6.77 5.84 12.24.59a.74.74 0 1 1 1.03 1.09Z' fill='%23383351'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center}
+.check{display:flex;align-items:flex-start;gap:11px;margin:20px 0 6px}
+.check input{width:20px;height:20px;margin-top:1px;accent-color:var(--purple);flex:none}
+.check label{font-size:14px;line-height:1.45}
 .err{color:#dc2626;font-size:13px;margin:6px 0 0}
-.check{display:flex;align-items:flex-start;gap:10px;margin-bottom:8px}
-.check input{width:20px;height:20px;margin-top:2px;accent-color:var(--purple)}
-.check label{font-size:14px}
-.btn{width:100%;border:0;border-radius:999px;background:var(--purple);color:#fff;font:600 16px "DM Sans",sans-serif;padding:14px 20px;cursor:pointer;min-height:52px}
-.btn:hover{background:var(--purple-d)}
-.btn[disabled]{opacity:.6;cursor:default}
-.btn.ghost{background:#fff;color:var(--purple);border:1.5px solid var(--purple);width:auto;padding:12px 26px}
-.sample{font-size:12px;color:var(--muted);margin:10px 2px 0}
-
-/* ---- results view ---- */
 .hidden{display:none!important}
-.rhero{text-align:center;padding:48px 0 8px}
-.rhero .who{color:var(--muted);font-size:15px;margin:0 0 6px}
-.rhero h1{font-size:clamp(30px,4.5vw,44px)}
-.total{font-weight:700;font-size:clamp(44px,8vw,72px);line-height:1;margin:10px 0 4px;color:var(--ink)}
-.rhero .cap{color:var(--muted);margin:0}
-.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:28px 0 8px}
-@media(max-width:620px){.kpis{grid-template-columns:minmax(0,1fr)}}
-.kpi{background:var(--soft);border-radius:12px;padding:18px 20px}
-.kpi b{display:block;font-size:26px;font-weight:700;margin-bottom:2px}
-.kpi span{color:var(--muted);font-size:14px}
-.sec{padding:16px 0}
-.sec h2{font-size:clamp(26px,3.5vw,38px);text-align:center;margin-bottom:8px}
-.sec .sub{text-align:center;color:var(--ink);font-size:18px;max-width:34ch;margin:0 auto 22px}
-.lines{max-width:760px;margin:0 auto;border-top:1px solid var(--line)}
-.line{display:flex;align-items:center;gap:16px;padding:20px 8px;border-bottom:1px solid var(--line)}
-.line .ic{width:40px;height:40px;flex:none;border-radius:10px;background:var(--soft);display:grid;place-items:center;color:var(--purple)}
-.line .nm{font-weight:600}
-.line .ds{color:var(--muted);font-size:13px;margin-top:2px}
-.line .amt{margin-left:auto;font-weight:700;white-space:nowrap;font-size:18px}
-.line.tot{border-bottom:0;border-top:2px solid var(--ink);margin-top:4px}
-.line.tot .nm{font-size:18px}
-.line.tot .amt{font-size:22px}
-.examples{max-width:760px;margin:24px auto 0;background:var(--soft);border-radius:12px;padding:20px 24px}
-.examples h3{font-size:16px;margin-bottom:8px}
-.examples ul{margin:0;padding-left:18px;color:var(--muted);font-size:14px}
-.examples li{margin:4px 0}
-.cta{text-align:center;background:linear-gradient(135deg,rgba(255,77,141,.08),rgba(91,140,255,.08));border-radius:16px;padding:40px 24px;margin:28px 0}
-.cta h2{font-size:28px;margin-bottom:10px}
-.cta p{color:var(--muted);max-width:46ch;margin:0 auto 20px}
-.foot{color:var(--muted);font-size:13px;text-align:center;padding:28px 0;border-top:1px solid var(--line)}
-.rowbtns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.card .pill{margin-top:14px}
+.sample{font-size:12px;color:var(--muted);text-align:center;margin:12px 0 0}
+
+/* ---------- results view ---------- */
+.rsec{padding:clamp(32px,5vw,56px) 0 0}
+.rtitle{text-align:center;font-size:clamp(30px,4.2vw,44px);margin-bottom:clamp(20px,3vw,30px)}
+.summary{background:var(--grey);border-radius:14px;padding:clamp(26px,4vw,44px) clamp(20px,4vw,40px);text-align:center;max-width:720px;margin:0 auto}
+.summary .lbl{font-size:18px;font-weight:600;margin-bottom:10px}
+.summary .big{font-size:clamp(46px,9vw,80px);font-weight:700;line-height:1;letter-spacing:-.02em;margin:4px 0 8px}
+.summary .sub{color:var(--muted);font-size:17px;line-height:1.4;margin:0 auto 26px;max-width:28ch}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+@media(max-width:560px){.trio{grid-template-columns:1fr;gap:18px}}
+.trio .n{font-size:clamp(22px,3vw,28px);font-weight:700}
+.trio .t{color:var(--muted);font-size:14px;line-height:1.35;margin-top:4px}
+.rintro{text-align:center;color:var(--ink);font-size:clamp(17px,2.2vw,20px);line-height:1.45;max-width:30ch;margin:0 auto clamp(18px,3vw,26px)}
+
+/* accordion */
+.acc{max-width:760px;margin:0 auto;border-top:1px solid var(--line)}
+.row{border-bottom:1px solid var(--line)}
+.rhead{display:flex;align-items:center;gap:16px;width:100%;background:none;border:0;padding:20px 6px;text-align:left;color:var(--ink)}
+.rhead .ic{flex:none;width:30px;display:flex;justify-content:center;color:var(--ink)}
+.rhead .ic svg{height:24px;width:auto}
+.rhead .nm{font-size:17px;font-weight:600}
+.rhead .ds{font-size:13px;color:var(--muted);margin-top:2px}
+.rhead .amt{margin-left:auto;font-size:18px;font-weight:700;white-space:nowrap}
+.rhead .chev{flex:none;width:14px;color:var(--ink);transition:transform .3s}
+.rhead[aria-expanded=true] .chev{transform:rotate(180deg)}
+.rbody{max-height:0;overflow:hidden;transition:max-height .3s ease}
+.rbody .inner{padding:0 6px 20px 52px;color:var(--muted);font-size:14px;line-height:1.5}
+.totrow{display:flex;align-items:center;background:var(--grey);border-radius:10px;padding:20px 24px;margin-top:4px;max-width:760px;margin-left:auto;margin-right:auto}
+.totrow .nm{font-weight:700;font-size:17px}.totrow .amt{margin-left:auto;font-weight:700;font-size:20px}
+
+/* methodology */
+.stats{max-width:760px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:30px 20px;text-align:center}
+@media(max-width:560px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stats .n{font-size:clamp(28px,4vw,40px);font-weight:700}
+.stats .t{color:var(--muted);font-size:14px;line-height:1.35;margin-top:4px}
+.ctx{max-width:760px;margin:clamp(28px,4vw,40px) auto 0;background:var(--grey);border-radius:14px;padding:clamp(22px,3vw,32px)}
+.ctx h3{text-align:center;font-size:19px;font-weight:700;margin-bottom:18px}
+.ctxtrio{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;text-align:center}
+@media(max-width:560px){.ctxtrio{grid-template-columns:1fr}}
+.ctxtrio .n{font-size:clamp(22px,3vw,28px);font-weight:700}
+.ctxtrio .t{color:var(--muted);font-size:13px;margin-top:4px}
+
+.cta{text-align:center;padding:clamp(40px,6vw,64px) 0}
+.cta p{font-size:clamp(20px,2.6vw,26px);font-weight:600;margin:0 0 22px}
+.foot{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:13px;line-height:1.5;text-align:center;max-width:760px;margin:0 auto}
+.rowbtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
 </style>
 </head>
 <body>
 
 <header class="top"><div class="wrap"><div class="topbar">
-  <a class="brand" href="https://culture-shift.co.uk/" target="_blank" rel="noopener"><span class="dot"></span>Culture Shift</a>
-  <button class="navbtn" id="backBtn" type="button">&larr; <span>Back to main site</span></button>
+  <a href="https://culture-shift.co.uk/" target="_blank" rel="noopener"><img class="logo" src="logo.png" alt="Culture Shift"></a>
+  <nav class="topnav">
+    <button class="ghostlink hidden" id="againBtn" type="button" aria-label="Start a new calculation">&#8635; New calculation</button>
+    <a class="pill" href="https://culture-shift.co.uk/book-a-demo" target="_blank" rel="noopener">Book a demo</a>
+  </nav>
 </div></div></header>
 
-<!-- ============ FORM VIEW ============ -->
+<!-- ================= FORM ================= -->
 <main id="formView"><div class="wrap"><div class="hero">
-  <div class="glow" aria-hidden="true"></div>
+  <img class="glow" src="gradient.jpg" alt="" aria-hidden="true">
   <div class="cols">
     <div class="lead">
       <h1>ROI Calculator</h1>
-      <p>Issues like <strong>harassment, bullying and discrimination</strong> carry real financial consequences, from higher staff turnover and absenteeism to reduced engagement and costly disputes.</p>
-      <p>Culture Shift partners with organisations to build cultures of trust and accountability through <a href="https://culture-shift.co.uk/our-product/features/reporting/" target="_blank" rel="noopener">reporting systems</a>, <a href="https://culture-shift.co.uk/our-product/features/analytics/" target="_blank" rel="noopener">data insights</a> and proactive prevention. Use the calculator to understand the <strong>true cost of inaction</strong> and the <strong>measurable benefits</strong> of investing in workplace culture.</p>
+      <p>Workplace harassment, bullying and discrimination create significant financial impact through increased absenteeism, reduced productivity, legal costs and staff turnover.</p>
     </div>
-    <div class="card">
+    <form class="card" id="form" novalidate>
       <h2>Organisation details</h2>
-      <form id="form" novalidate>
-        <div class="fg">
-          <label class="fl" for="org">Organisation name</label>
-          <input class="field" id="org" name="org" value="Acme Inc" autocomplete="organization">
-          <p class="err hidden" id="e_org">Organisation name is required</p>
-        </div>
-        <div class="fg">
-          <label class="fl" for="email">Email address</label>
-          <input class="field" id="email" name="email" type="email" placeholder="you@company.com" autocomplete="email">
-          <p class="err hidden" id="e_email">Please enter a valid email address</p>
-        </div>
-        <div class="fg">
-          <label class="fl" for="ind">Industry sector</label>
-          <select class="field sel" id="ind" name="ind"></select>
-          <p class="err hidden" id="e_ind">Industry selection is required</p>
-        </div>
-        <div class="fg">
-          <label class="fl" for="emp">Number of employees</label>
-          <input class="field" id="emp" name="emp" inputmode="numeric" value="5000">
-          <p class="err hidden" id="e_emp">Employee count must be at least 1</p>
-        </div>
-        <div class="check">
-          <input type="checkbox" id="pp">
-          <label for="pp">I agree to the <a href="https://culture-shift.co.uk/knowledge-base/privacy-notice/" target="_blank" rel="noopener">Culture Shift Privacy Policy</a></label>
-        </div>
-        <p class="err hidden" id="e_pp">You must agree to the Privacy Policy</p>
-        <button class="btn" id="submit" type="submit" style="margin-top:10px">Calculate ROI</button>
-        <p class="sample">Sample organisation name shown; replace with the prospect's.</p>
-      </form>
-    </div>
+      <div class="fg">
+        <label class="fl" for="org">Organisation name</label>
+        <input class="field" id="org" placeholder="Acme inc" autocomplete="organization">
+        <p class="err hidden" id="e_org">Organisation name is required</p>
+      </div>
+      <div class="fg">
+        <label class="fl" for="email">Email address</label>
+        <input class="field" id="email" type="email" placeholder="you@company.com" autocomplete="email">
+        <p class="err hidden" id="e_email">Please enter a valid email address</p>
+      </div>
+      <div class="fg">
+        <label class="fl" for="ind">Industry sector</label>
+        <select class="field" id="ind"></select>
+        <p class="err hidden" id="e_ind">Industry selection is required</p>
+      </div>
+      <div class="fg">
+        <label class="fl" for="emp">Number of employees</label>
+        <input class="field" id="emp" inputmode="numeric" placeholder="5,000">
+        <p class="err hidden" id="e_emp">Enter the number of employees</p>
+      </div>
+      <div class="check">
+        <input type="checkbox" id="pp">
+        <label for="pp">I agree to the <a href="https://culture-shift.co.uk/privacy" target="_blank" rel="noopener">Culture Shift Privacy Policy</a></label>
+      </div>
+      <p class="err hidden" id="e_pp">You must agree to the Privacy Policy</p>
+      <button class="pill block" id="submit" type="submit">Calculate ROI</button>
+    </form>
   </div>
 </div></div></main>
 
-<!-- ============ RESULTS VIEW ============ -->
+<!-- ================= RESULTS ================= -->
 <main id="resultsView" class="hidden"><div class="wrap">
-  <div class="rhero">
-    <p class="who" id="r_who"></p>
-    <h1>Annual cost of unwanted behaviour</h1>
-    <div class="total" id="r_total">£0</div>
-    <p class="cap">Estimated total annual cost before reputational damage</p>
-    <div class="kpis">
-      <div class="kpi"><b id="r_save">£0</b><span>Potential annual saving with Culture Shift</span></div>
-      <div class="kpi"><b id="r_roi">0%</b><span>Return on investment</span></div>
-      <div class="kpi"><b id="r_pe">£0</b><span>Cost per employee</span></div>
-    </div>
-  </div>
 
-  <section class="sec">
-    <h2>Annual costs</h2>
-    <p class="sub">These statistics translate to real-world costs that amount to significant financial impact.</p>
-    <div class="lines" id="r_lines"></div>
-    <div class="examples hidden" id="r_examples">
-      <h3>What this can look like in your sector</h3>
-      <ul id="r_exlist"></ul>
+  <section class="rsec">
+    <h2 class="rtitle">Impact summary</h2>
+    <div class="summary">
+      <div class="lbl">ROI Calculation</div>
+      <div class="big" id="r_save">£0</div>
+      <div class="sub">Annual savings based on 15% improvement</div>
+      <div class="trio">
+        <div><div class="n" id="r_total">£0</div><div class="t">Total cost before reputational damage</div></div>
+        <div><div class="n" id="r_inv">£0</div><div class="t">Culture Shift investment, annual subscription</div></div>
+        <div><div class="n" id="r_roi">0%</div><div class="t">Annual return on investment</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="rsec">
+    <h2 class="rtitle">Annual costs</h2>
+    <p class="rintro">These statistics translate into real-world costs that amount to significant financial impact.</p>
+    <div class="acc" id="r_acc"></div>
+    <div class="totrow"><div class="nm">Total annual cost</div><div class="amt" id="r_tot2">£0</div></div>
+  </section>
+
+  <section class="rsec">
+    <h2 class="rtitle">Methodology</h2>
+    <p class="rintro">The statistics below are gathered from a range of trusted sources that highlight the scale of the problem facing organisations across the globe.</p>
+    <div class="stats">
+      <div><div class="n">15%</div><div class="t">Of employees experience harassment or bullying</div></div>
+      <div><div class="n">71%</div><div class="t">Take sick leave due to workplace issues</div></div>
+      <div><div class="n">6%</div><div class="t">Leave their job due to harassment</div></div>
+      <div><div class="n">1%</div><div class="t">Productivity reduction for affected employees</div></div>
+      <div><div class="n">£3,000</div><div class="t">Average recruitment cost per employee</div></div>
+    </div>
+    <div class="ctx">
+      <h3 id="r_ctxname">Industry</h3>
+      <div class="ctxtrio">
+        <div><div class="n" id="r_ctxsick">0%</div><div class="t">Sickness absence rate</div></div>
+        <div><div class="n" id="r_ctxearn">£0</div><div class="t">Average earnings</div></div>
+        <div><div class="n">15%</div><div class="t">Employees affected by harassment</div></div>
+      </div>
     </div>
   </section>
 
   <section class="cta">
-    <h2>Want to turn this potential into reality?</h2>
-    <p>See how Culture Shift's reporting platform helps you prevent harm, build trust and protect your bottom line.</p>
-    <a class="btn ghost" href="https://culture-shift.co.uk/book-a-demo" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none">Book a demo</a>
+    <p>Want to turn this potential into a reality?</p>
+    <a class="pill" href="https://culture-shift.co.uk/book-a-demo" target="_blank" rel="noopener">Book a demo</a>
     <div class="rowbtns">
-      <button class="navbtn" id="againBtn" type="button">&#8635; New calculation</button>
-      <button class="navbtn" id="copyBtn" type="button">&#128279; Copy shareable link</button>
+      <button class="ghostlink" id="againBtn2" type="button">&#8635; New calculation</button>
+      <button class="ghostlink" id="copyBtn" type="button">&#128279; Copy shareable link</button>
     </div>
   </section>
 
-  <p class="foot">Estimates based on UK sector averages from Acas, ONS, CIPD, TUC and gov.uk tribunal data. Figures are indicative, not a guarantee of costs or savings. Your result link contains the organisation name, sector and headcount only; it does not contain the email address.</p>
+  <p class="foot">Estimates based on UK sector averages from Acas, ONS, CIPD, TUC and gov.uk tribunal data. Figures are indicative and not a guarantee of costs or savings. Your result link contains the organisation name, sector and headcount only; it does not contain the email address.</p>
 </div></main>
 
 <script>
 {
-// ===== CONFIG: paste the two PUBLIC HubSpot IDs before deploying =====
-const HUBSPOT_PORTAL_ID = "";   // e.g. "1234567"  (leave blank to disable lead capture)
-const HUBSPOT_FORM_ID   = "";   // e.g. "abcd-...."
-// =====================================================================
+// ===== CONFIG: paste the two PUBLIC HubSpot IDs before go-live =====
+const HUBSPOT_PORTAL_ID = "";
+const HUBSPOT_FORM_ID   = "";
+// ==================================================================
 
 const INDUSTRIES = {
- accommodation:{name:"Accommodation and food services",sick:0.023,earn:17188,ex:["McDonald's CEO admits to parliamentary select committee sacking 29 employees after sexual harassment allegations"]},
- agriculture:{name:"Agriculture, forestry and fishing",sick:0.009,earn:26353,ex:["More migrant workers claim UK farm exploitation","Code of conduct hearing upholds complaint against councillor"]},
+ accommodation:{name:"Accommodation and food services",sick:0.023,earn:17188},
+ agriculture:{name:"Agriculture, forestry and fishing",sick:0.009,earn:26353},
  wholesale:{name:"Wholesale, retail and repair of vehicles",sick:0.019,earn:24037},
  "other-services":{name:"Other service activities",sick:0.020,earn:26920},
  water:{name:"Water supply, sewerage, waste",sick:0.021,earn:35393},
- health:{name:"Health and social work",sick:0.029,earn:31492,ex:["NHS nurse bullied colleague to point of suicide and called another a 'prostitute'","New data reveals nursing staff in England face discrimination, overworking and abuse while at work"]},
+ health:{name:"Health and social work",sick:0.029,earn:31492},
  information:{name:"Information and communication",sick:0.013,earn:61810},
- construction:{name:"Construction",sick:0.015,earn:40980,ex:["Firm 'harassed' woman after she filed complaint against manager"]},
+ construction:{name:"Construction",sick:0.015,earn:40980},
  admin:{name:"Admin and support services",sick:0.017,earn:31844},
  education:{name:"Education",sick:0.024,earn:30348},
  arts:{name:"Arts, entertainment and recreation",sick:0.020,earn:27305},
@@ -213,91 +245,97 @@ const INDUSTRIES = {
 };
 
 // Faithful reproduction of the current calculator.ts
-function calc(indKey, n){
-  const d = INDUSTRIES[indKey]; if(!d) return null;
-  const sal = d.earn * 1.15;
-  const hrCost = Math.round(n/1000*42.6) * 1141;
-  const settlementsCost = Math.round(n/5000*20) * (1651 + 4007);
-  const tribunalsCost = Math.round(Math.round(n/5000*0.85) * (8500 + 36000 + 9000));
-  const totalAbs = n * d.sick * sal;
-  const absenteeismCost = Math.round((totalAbs * (1/226) * 0.15 * 0.71) / d.sick);
-  const affected = Math.round(n * 0.15);
-  const productivityCost = Math.round(affected * sal * 0.01);
-  const recruitmentCost = Math.round(affected * 0.06) * 3000;
-  const totalCost = hrCost+settlementsCost+tribunalsCost+absenteeismCost+productivityCost+recruitmentCost;
-  const investment = 15000 + n;
-  const potentialSavings = Math.round(totalCost*0.15) - investment;
-  const roi = Math.round(potentialSavings/investment*100);
+function calc(k,n){
+  const d=INDUSTRIES[k]; if(!d) return null;
+  const sal=d.earn*1.15;
+  const hrCost=Math.round(n/1000*42.6)*1141;
+  const settlementsCost=Math.round(n/5000*20)*(1651+4007);
+  const tribunalsCost=Math.round(Math.round(n/5000*0.85)*(8500+36000+9000));
+  const absenteeismCost=Math.round((n*d.sick*sal*(1/226)*0.15*0.71)/d.sick);
+  const affected=Math.round(n*0.15);
+  const productivityCost=Math.round(affected*sal*0.01);
+  const recruitmentCost=Math.round(affected*0.06)*3000;
+  const totalCost=hrCost+settlementsCost+tribunalsCost+absenteeismCost+productivityCost+recruitmentCost;
+  const investment=15000+n;
+  const potentialSavings=Math.round(totalCost*0.15)-investment;
+  const roi=Math.round(potentialSavings/investment*100);
   return {hrCost,settlementsCost,tribunalsCost,absenteeismCost,productivityCost,recruitmentCost,totalCost,investment,potentialSavings,roi};
 }
 
+const IC={
+ hr:'<svg viewBox="0 0 30 24" fill="currentColor"><path d="M7.146 4.5A2.3 2.3 0 0 1 5.177 3.375 2.33 2.33 0 0 1 5.177 1.125 2.3 2.3 0 0 1 7.146 0a2.3 2.3 0 0 1 1.922 1.125 2.33 2.33 0 0 1 0 2.25A2.3 2.3 0 0 1 7.146 4.5ZM6.49 8.25c-.047 0-.094.047-.094.047V14.25h1.5V8.297c-.047-.047-.094-.047-.14-.047H6.49ZM6.396 22.875A1.11 1.11 0 0 1 5.271 24 1.12 1.12 0 0 1 4.146 22.875V10.5l-2.063 3.563a1.13 1.13 0 0 1-1.922-1.078L2.88 8.109A3.74 3.74 0 0 1 6.49 6h1.265a3.74 3.74 0 0 1 3.61 2.109l2.718 4.875a1.13 1.13 0 0 1-1.922 1.078L10.146 10.5v12.375A1.11 1.11 0 0 1 9.021 24a1.12 1.12 0 0 1-1.125-1.125V16.5H6.396v6.375ZM22.146 4.5a2.3 2.3 0 0 1-1.969-1.125 2.33 2.33 0 0 1 0-2.25A2.3 2.3 0 0 1 22.146 0a2.3 2.3 0 0 1 1.922 1.125 2.33 2.33 0 0 1 0 2.25A2.3 2.3 0 0 1 22.146 4.5ZM27.162 14.063 25.38 10.969l1.734 6.094a.78.78 0 0 1-.75.937H25.146v4.875A1.11 1.11 0 0 1 24.021 24a1.12 1.12 0 0 1-1.125-1.125V18H21.396v4.875A1.11 1.11 0 0 1 20.271 24a1.12 1.12 0 0 1-1.125-1.125V18H17.88a.78.78 0 0 1-.75-.937l1.734-6.094L17.083 14.063a1.13 1.13 0 0 1-1.922-1.078l2.39-4.313A3.74 3.74 0 0 1 22.146 6.047a3.74 3.74 0 0 1 3.547 2.625l2.39 4.313a1.13 1.13 0 0 1-1.922 1.078Z"/></svg>',
+ set:'<svg viewBox="0 0 30 20" fill="currentColor"><path d="M12.75 1 10.36 3.388a4.1 4.1 0 0 0-1.97 1.078L7.172 5.544a2.3 2.3 0 0 1-1.781.657H4.5v6c.938.047 1.828.422 2.531 1.125l3.235 3.234a.9.9 0 0 0 1.078 0 1.2 1.2 0 0 0 .187-.234 1.12 1.12 0 0 1 .797-.75 1.14 1.14 0 0 1 1.031.328l.516.469a1.4 1.4 0 0 0 1.969 0 1.6 1.6 0 0 0 .422-.89c0-.422.234-.797.609-.938a1.26 1.26 0 0 1 1.172.094 1.03 1.03 0 0 0 1.406-.14 1.03 1.03 0 0 0 0-1.547L16.5 9.341l-1.688 1.547a3.3 3.3 0 0 1-4.546-.047 2.56 2.56 0 0 1-.094-4.922l3.281-3.094A6.1 6.1 0 0 1 17.672.95a6.1 6.1 0 0 1 4.594 1.782l1.406 1.218H29.25a.76.76 0 0 1 .75.75v9.75a1.5 1.5 0 0 1-1.5 1.5H27a1.26 1.26 0 0 1-1.313-.75H21.703a3 3 0 0 1-.656.891 2.66 2.66 0 0 1-3.047.937 2.5 2.5 0 0 1-.609.938 2.55 2.55 0 0 1-3.047.047 2.46 2.46 0 0 1-3.422-.234l-1.218-1.266-.328-.328-1.688-1.64a1.14 1.14 0 0 0-.937-.563V15.95A1.5 1.5 0 0 1 3 15.95H1.5A1.5 1.5 0 0 1 0 14.45V4.701a.76.76 0 0 1 .75-.75h4.641a.4.4 0 0 0 .281-.094l1.219-1.078A5.84 5.84 0 0 1 11.625.95h.516c.187 0 .375.047.609.047ZM25.5 12.95v-6.75h-2.25a1.2 1.2 0 0 1-.75-.281l-1.734-1.5a4.1 4.1 0 0 0-2.063-.797A4 4 0 0 0 14.437 4.513l-3.281 3.094a.9.9 0 0 0 .047 1.64 1.03 1.03 0 0 0 1.5 0l3.375-3.093a1.14 1.14 0 0 1 1.594.047 1.17 1.17 0 0 1-.047 1.594l-.047.047 3.469 3.469c.469.468.797 1.078.937 1.64H25.5Z"/></svg>',
+ tri:'<svg viewBox="0 0 26 26" fill="currentColor"><path d="M15.695 1.305a1.13 1.13 0 0 1 0 1.593l7.407 7.407a1.13 1.13 0 1 1 1.593 1.593l-6 6a1.13 1.13 0 0 1-1.546-1.5l-7.407-7.453a1.13 1.13 0 0 1-1.546-1.593l.75-.75 4.453-4.5.797-.797a1.13 1.13 0 0 1 1.547 0ZM14.102 4.492 11.195 7.352l7.453 7.453 2.86-2.906-7.406-7.407ZM11.477 12.93l1.593 1.593-2.343 2.344.328.328a1.3 1.3 0 0 1 0 1.782l-5.25 5.25a1.5 1.5 0 0 1-2.11 0l-2.25-2.25a1.5 1.5 0 0 1 0-2.11l5.25-5.25a1.5 1.5 0 0 1 2.11 0l.328.328 2.344-2.343ZM7.773 17.055 3.555 21.227l1.218 1.218 4.172-4.218-1.172-1.172Z"/></svg>',
+ abs:'<svg viewBox="0 0 22 24" fill="currentColor"><path d="M6.5 0A1.13 1.13 0 0 1 7.625 1.125V3H14.375V1.125A1.13 1.13 0 0 1 15.5 0 1.13 1.13 0 0 1 16.625 1.125V3H18.5A3 3 0 0 1 21.5 6V21A3 3 0 0 1 18.5 24H3.5A3 3 0 0 1 .5 21V6A3 3 0 0 1 3.5 3H5.375V1.125A1.13 1.13 0 0 1 6.5 0ZM19.25 9H2.75V21a.75.75 0 0 0 .75.75H18.5a.75.75 0 0 0 .75-.75V9ZM14.797 13.172 12.594 15.375l2.203 2.203a1.13 1.13 0 0 1-1.594 1.594L11 16.969l-2.203 2.203a1.13 1.13 0 0 1-1.594-1.594l2.203-2.203-2.203-2.203a1.13 1.13 0 0 1 1.594-1.547L11 13.828l2.203-2.203a1.13 1.13 0 0 1 1.594 1.547Z"/></svg>',
+ prod:'<svg viewBox="0 0 24 22" fill="currentColor"><path d="M2.25 1.625V18.125A1.11 1.11 0 0 0 3.375 19.25H22.875A1.13 1.13 0 0 1 22.875 21.5H3.375A3.37 3.37 0 0 1 0 18.125V1.625A1.11 1.11 0 0 1 1.125.5 1.13 1.13 0 0 1 2.25 1.625ZM15 12.875A1.11 1.11 0 0 1 16.125 11.75H18.656L14.25 7.344 10.547 11.047a1.13 1.13 0 0 1-1.594 0L5.203 7.297a1.13 1.13 0 0 1 1.594-1.594L9.75 8.656 13.453 4.953a1.13 1.13 0 0 1 1.594 0L20.25 10.203V7.625A1.11 1.11 0 0 1 21.375 6.5 1.13 1.13 0 0 1 22.5 7.625V12.875A1.11 1.11 0 0 1 21.375 14H16.125A1.11 1.11 0 0 1 15 12.875Z"/></svg>',
+ rec:'<svg viewBox="0 0 30 24" fill="currentColor"><path d="M10.5 2.25A3.3 3.3 0 0 0 7.219 4.125a3.84 3.84 0 0 0 0 3.75A3.3 3.3 0 0 0 10.5 9.75a3.3 3.3 0 0 0 3.234-1.875 3.84 3.84 0 0 0 0-3.75A3.3 3.3 0 0 0 10.5 2.25ZM10.5 12A4.9 4.9 0 0 1 5.297 9 5.26 5.26 0 0 1 5.297 3 4.9 4.9 0 0 1 10.5 0 4.9 4.9 0 0 1 15.656 3 5.26 5.26 0 0 1 15.656 9 4.9 4.9 0 0 1 10.5 12ZM8.344 16.5A6.03 6.03 0 0 0 2.297 21.75H18.656A6.03 6.03 0 0 0 12.609 16.5H8.344ZM8.344 14.25H12.609A8.4 8.4 0 0 1 21 22.641 1.34 1.34 0 0 1 19.594 24H1.359A1.34 1.34 0 0 1 0 22.641 8.4 8.4 0 0 1 8.344 14.25ZM23.625 14.625V11.625H20.625A1.11 1.11 0 0 1 20.625 9.375H23.625V6.375A1.11 1.11 0 0 1 24.75 5.25 1.13 1.13 0 0 1 25.875 6.375V9.375H28.875A1.13 1.13 0 0 1 28.875 11.625H25.875V14.625A1.11 1.11 0 0 1 24.75 15.75 1.13 1.13 0 0 1 23.625 14.625Z"/></svg>',
+ chev:'<svg viewBox="0 0 14 8" fill="currentColor"><path d="M13.27 1.682 7.301 7.4a.73.73 0 0 1-1.063 0L.238 1.682A.74.74 0 0 1 1.27.588L6.77 5.838 12.238.588a.74.74 0 0 1 1.032 1.094Z"/></svg>'
+};
+
 const LINES=[
- ["hrCost","Case management","Investigating harassment, bullying and behavioural HR cases"],
- ["settlementsCost","Settlements","Claims settled out of tribunal, including management time"],
- ["tribunalsCost","Tribunals","Employment tribunal costs, awards and penalties"],
- ["absenteeismCost","Absenteeism","Sickness absence linked to the behaviour"],
- ["productivityCost","Productivity","Lost output from affected employees"],
- ["recruitmentCost","Recruitment","Replacing people who leave"]
+ ["hrCost",IC.hr,"HR Case management","Cost of investigating bullying and harassment cases","Based on 42.6 cases per 1,000 employees (Acas) at £1,141 to investigate each."],
+ ["settlementsCost",IC.set,"Settlements","Claims settled out of tribunal","Early-conciliation claims scaled to your headcount, at £1,651 plus £4,007 of management time each."],
+ ["tribunalsCost",IC.tri,"Tribunals","Employment tribunal costs and awards","Discrimination and harassment tribunal claims at £8,500 costs, a £36,000 award and a 25% uplift."],
+ ["absenteeismCost",IC.abs,"Absenteeism","Increased sick leave due to workplace issues","Sickness absence attributable to the behaviour, from sector absence rates and average salary."],
+ ["productivityCost",IC.prod,"Productivity loss","Reduced performance of affected employees","A 1% drop in output across the 15% of staff affected."],
+ ["recruitmentCost",IC.rec,"Recruitment","Replacing employees due to harassment","6% of affected staff leaving, at £3,000 to replace each. Excludes training the replacement."]
 ];
-const IC={Case:'<path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/>',
- Settlements:'<path d="M12 2v20M5 7h14M5 7l-2 6a4 4 0 0 0 8 0zM19 7l-2 6a4 4 0 0 0 8 0z"/>',
- Tribunals:'<path d="M3 21h18M5 21V11l7-5 7 5v10M9 21v-6h6v6"/>',
- Absenteeism:'<path d="M8 2v4M16 2v4M3 10h18M5 6h14a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/>',
- Productivity:'<path d="M3 3v18h18M7 14l4-4 3 3 5-6"/>',
- Recruitment:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM22 11l-3 3-2-2"/>'};
 
 const $=s=>document.querySelector(s);
-const toTop=()=>{try{window.scrollTo(0,0)}catch(e){}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const gbp=v=>new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP',maximumFractionDigits:0}).format(v);
 const nfmt=v=>new Intl.NumberFormat('en-GB').format(v);
+const toTop=()=>{try{window.scrollTo(0,0)}catch(e){}};
 
-// Build the industry dropdown
 $('#ind').innerHTML='<option value="">Select a sector</option>'+
   Object.entries(INDUSTRIES).map(([k,d])=>`<option value="${k}">${esc(d.name)}</option>`).join('');
-$('#ind').value='construction';
 
-// ---- URL state (shareable, no personal data) ----
-function encodeState(o,ind,n){return btoa(unescape(encodeURIComponent(JSON.stringify({o,ind,n})))).replace(/=+$/,'')}
-function decodeState(h){try{return JSON.parse(decodeURIComponent(escape(atob(h))))}catch(e){return null}}
+function enc(o,ind,n){return btoa(unescape(encodeURIComponent(JSON.stringify({o,ind,n})))).replace(/=+$/,'')}
+function dec(h){try{return JSON.parse(decodeURIComponent(escape(atob(h))))}catch(e){return null}}
 
-function showForm(){$('#resultsView').classList.add('hidden');$('#formView').classList.remove('hidden');toTop()}
+function showForm(){$('#resultsView').classList.add('hidden');$('#formView').classList.remove('hidden');$('#againBtn').classList.add('hidden');toTop()}
 
 function showResults(st){
-  const d=INDUSTRIES[st.ind]; if(!d){showForm();return}
-  const r=calc(st.ind,st.n); if(!r){showForm();return}
-  $('#r_who').textContent=`${st.o} · ${d.name} · ${nfmt(st.n)} employees`;
-  $('#r_total').textContent=gbp(r.totalCost);
+  const d=INDUSTRIES[st.ind], r=calc(st.ind,st.n);
+  if(!d||!r){showForm();return}
   $('#r_save').textContent=gbp(Math.max(0,r.potentialSavings));
+  $('#r_total').textContent=gbp(r.totalCost);
+  $('#r_inv').textContent=gbp(r.investment);
   $('#r_roi').textContent=nfmt(r.roi)+'%';
-  $('#r_pe').textContent=st.n?gbp(Math.round(r.totalCost/st.n)):'–';
-  const mx=Math.max(...LINES.map(l=>r[l[0]]),1);
-  $('#r_lines').innerHTML=LINES.map(([key,nm,ds])=>{
-    const lead=r[key]===mx;
-    return `<div class="line"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${IC[nm.split(' ')[0]]}</svg></div>`+
-      `<div><div class="nm">${nm}</div><div class="ds">${ds}</div></div>`+
-      `<div class="amt"${lead?' style="color:var(--purple)"':''}>${gbp(r[key])}</div></div>`;
-  }).join('')+`<div class="line tot"><div class="nm">Total before reputational damage</div><div class="amt">${gbp(r.totalCost)}</div></div>`;
-  if(d.ex&&d.ex.length){$('#r_examples').classList.remove('hidden');$('#r_exlist').innerHTML=d.ex.map(e=>`<li>${esc(e)}</li>`).join('')}
-  else $('#r_examples').classList.add('hidden');
+  $('#r_tot2').textContent=gbp(r.totalCost);
+  $('#r_ctxname').textContent=d.name;
+  $('#r_ctxsick').textContent=(d.sick*100).toLocaleString('en-GB',{maximumFractionDigits:1})+'%';
+  $('#r_ctxearn').textContent=gbp(d.earn);
+  $('#r_acc').innerHTML=LINES.map(([key,icon,nm,ds,detail],i)=>
+    `<div class="row">`+
+     `<button class="rhead" type="button" aria-expanded="false" data-i="${i}">`+
+      `<span class="ic">${icon}</span>`+
+      `<span><span class="nm">${nm}</span><span class="ds" style="display:block">${ds}</span></span>`+
+      `<span class="amt">${gbp(r[key])}</span><span class="chev">${IC.chev}</span>`+
+     `</button>`+
+     `<div class="rbody"><div class="inner">${esc(detail)}</div></div>`+
+    `</div>`).join('');
+  $('#r_acc').querySelectorAll('.rhead').forEach(btn=>btn.addEventListener('click',()=>{
+    const body=btn.nextElementSibling, open=btn.getAttribute('aria-expanded')==='true';
+    btn.setAttribute('aria-expanded',String(!open));
+    body.style.maxHeight=open?'0':body.firstElementChild.scrollHeight+24+'px';
+  }));
+  $('#againBtn').classList.remove('hidden');
   $('#formView').classList.add('hidden');$('#resultsView').classList.remove('hidden');toTop();
 }
 
-// ---- HubSpot lead capture (public Forms API; fire-and-forget) ----
 function sendLead(org,email){
   if(!HUBSPOT_PORTAL_ID||!HUBSPOT_FORM_ID||!email) return;
-  const body={submittedAt:Date.now().toString(),fields:[
-    {objectTypeId:"0-1",name:"email",value:email},
-    {objectTypeId:"0-1",name:"company",value:org}],
-    context:{pageUri:location.href,pageName:document.title}};
-  fetch(`https://api.hsforms.com/submissions/v3/integration/submit/${HUBSPOT_PORTAL_ID}/${HUBSPOT_FORM_ID}`,
-    {method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}).catch(()=>{});
+  fetch(`https://api.hsforms.com/submissions/v3/integration/submit/${HUBSPOT_PORTAL_ID}/${HUBSPOT_FORM_ID}`,{
+    method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({submittedAt:Date.now().toString(),fields:[
+      {objectTypeId:"0-1",name:"email",value:email},{objectTypeId:"0-1",name:"company",value:org}],
+      context:{pageUri:location.href,pageName:document.title}})}).catch(()=>{});
 }
 
-// ---- form handling ----
-function clearErr(){document.querySelectorAll('.err').forEach(e=>e.classList.add('hidden'))}
 $('#form').addEventListener('submit',ev=>{
-  ev.preventDefault(); clearErr();
+  ev.preventDefault();
+  document.querySelectorAll('.err').forEach(e=>e.classList.add('hidden'));
   const org=$('#org').value.trim(), email=$('#email').value.trim(), ind=$('#ind').value, emp=parseInt($('#emp').value.replace(/[^0-9]/g,''),10);
   let ok=true;
   if(!org){$('#e_org').classList.remove('hidden');ok=false}
@@ -305,25 +343,25 @@ $('#form').addEventListener('submit',ev=>{
   if(!ind){$('#e_ind').classList.remove('hidden');ok=false}
   if(!emp||emp<1){$('#e_emp').classList.remove('hidden');ok=false}
   if(!$('#pp').checked){$('#e_pp').classList.remove('hidden');ok=false}
-  if(!ok) return;
+  if(!ok)return;
   sendLead(org,email);
-  const st={o:org,ind,n:emp};
-  location.hash='r='+encodeState(org,ind,emp);
-  showResults(st);
+  location.hash='r='+enc(org,ind,emp);
+  showResults({o:org,ind,n:emp});
 });
-
-$('#emp').addEventListener('input',e=>{e.target.value=e.target.value.replace(/[^0-9]/g,'').slice(0,7)});
-$('#backBtn').addEventListener('click',()=>window.open('https://culture-shift.co.uk','_blank'));
-$('#againBtn').addEventListener('click',()=>{location.hash='';showForm()});
+$('#emp').addEventListener('input',e=>{const v=e.target.value.replace(/[^0-9]/g,'').slice(0,7);e.target.value=v?Number(v).toLocaleString('en-GB'):''});
+function again(){location.hash='';showForm()}
+$('#againBtn').addEventListener('click',again);
+$('#againBtn2').addEventListener('click',again);
 $('#copyBtn').addEventListener('click',async e=>{
-  try{await navigator.clipboard.writeText(location.href);e.target.textContent='✓ Link copied'}
-  catch(err){e.target.textContent='Copy failed — select the address bar'}
-  setTimeout(()=>{e.target.innerHTML='&#128279; Copy shareable link'},2200);
+  const b=e.currentTarget;
+  try{await navigator.clipboard.writeText(location.href);b.textContent='✓ Link copied'}
+  catch(err){b.textContent='Copy failed'}
+  setTimeout(()=>{b.innerHTML='&#128279; Copy shareable link'},2200);
 });
 
 function route(){
   const m=location.hash.match(/r=([^&]+)/);
-  if(m){const st=decodeState(m[1]); if(st&&st.ind&&st.n){showResults(st);return}}
+  if(m){const st=dec(m[1]); if(st&&st.ind&&st.n){showResults(st);return}}
   showForm();
 }
 window.addEventListener('hashchange',route);
