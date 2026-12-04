@@ -1,0 +1,12 @@
+{
+  // Cloudflare Workers static-site config for the ROI calculator.
+  // Deploy:  npx wrangler deploy
+  // No Worker code, no server, no database — just the static files in this folder.
+  "name": "roi-calculator",
+  "compatibility_date": "2026-12-04",
+  "assets": {
+    "directory": ".",
+    // Every unknown path returns index.html so /?#r=... share links resolve.
+    "not_found_handling": "single-page-application"
+  }
+}
