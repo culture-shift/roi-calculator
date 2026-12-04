@@ -45,8 +45,10 @@ button{font-family:inherit;cursor:pointer}
 .cols{position:relative;z-index:1;width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,486px);gap:clamp(24px,5vw,72px);align-items:center}
 @media(max-width:940px){.cols{grid-template-columns:minmax(0,1fr);max-width:520px;margin:0 auto}.glow{opacity:.85}}
 .lead h1{font-size:clamp(40px,6vw,64px);letter-spacing:-.01em;margin-bottom:22px}
-.lead p{font-size:clamp(18px,2.2vw,22px);line-height:1.5;color:var(--ink);max-width:22ch;margin:0}
-@media(max-width:940px){.lead p{max-width:40ch}}
+.lead p{font-size:16px;line-height:24px;color:var(--ink);max-width:34ch;margin:0 0 16px}
+.lead p:last-child{margin-bottom:0}
+@media(min-width:640px){.lead p{font-size:18px;line-height:28px}}
+@media(max-width:940px){.lead p{max-width:46ch}}
 .card{background:#fff;border-radius:10px;padding:clamp(24px,3vw,34px);box-shadow:0 24px 60px -18px rgba(56,51,81,.28),0 8px 20px -12px rgba(56,51,81,.18)}
 .card h2{font-size:24px;font-weight:700;margin-bottom:22px}
 .fg{margin-bottom:18px}
@@ -114,8 +116,9 @@ select.field{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xml
 <header class="top"><div class="wrap"><div class="topbar">
   <a href="https://culture-shift.co.uk/" target="_blank" rel="noopener"><img class="logo" src="logo.png" alt="Culture Shift"></a>
   <nav class="topnav">
+    <a class="ghostlink" id="backBtn" href="https://culture-shift.co.uk/" target="_blank" rel="noopener">&larr; Back to main site</a>
     <button class="ghostlink hidden" id="againBtn" type="button" aria-label="Start a new calculation">&#8635; New calculation</button>
-    <a class="pill" href="https://culture-shift.co.uk/book-a-demo" target="_blank" rel="noopener">Book a demo</a>
+    <a class="pill hidden" id="demoBtn" href="https://culture-shift.co.uk/book-a-demo" target="_blank" rel="noopener">Book a demo</a>
   </nav>
 </div></div></header>
 
@@ -125,7 +128,8 @@ select.field{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xml
   <div class="cols">
     <div class="lead">
       <h1>ROI Calculator</h1>
-      <p>Workplace harassment, bullying and discrimination create significant financial impact through increased absenteeism, reduced productivity, legal costs and staff turnover.</p>
+      <p>Issues like <strong>harassment, bullying, and discrimination</strong> carry real financial consequences &ndash; from higher staff turnover and absenteeism to reduced engagement and costly disputes.</p>
+      <p>Culture Shift partners with organisations to build cultures of trust and accountability through <a href="https://culture-shift.co.uk/our-product/features/reporting/" target="_blank" rel="noopener">reporting systems</a>, <a href="https://culture-shift.co.uk/our-product/features/analytics/" target="_blank" rel="noopener">data insights</a>, and proactive prevention strategies. Use our ROI calculator to understand the <strong>true cost of inaction</strong> and the <strong>measurable benefits</strong> of investing in workplace culture.</p>
     </div>
     <form class="card" id="form" novalidate>
       <h2>Organisation details</h2>
@@ -293,7 +297,7 @@ $('#ind').innerHTML='<option value="">Select a sector</option>'+
 function enc(o,ind,n){return btoa(unescape(encodeURIComponent(JSON.stringify({o,ind,n})))).replace(/=+$/,'')}
 function dec(h){try{return JSON.parse(decodeURIComponent(escape(atob(h))))}catch(e){return null}}
 
-function showForm(){$('#resultsView').classList.add('hidden');$('#formView').classList.remove('hidden');$('#againBtn').classList.add('hidden');toTop()}
+function showForm(){$('#resultsView').classList.add('hidden');$('#formView').classList.remove('hidden');$('#againBtn').classList.add('hidden');$('#demoBtn').classList.add('hidden');$('#backBtn').classList.remove('hidden');toTop()}
 
 function showResults(st){
   const d=INDUSTRIES[st.ind], r=calc(st.ind,st.n);
@@ -320,7 +324,7 @@ function showResults(st){
     btn.setAttribute('aria-expanded',String(!open));
     body.style.maxHeight=open?'0':body.firstElementChild.scrollHeight+24+'px';
   }));
-  $('#againBtn').classList.remove('hidden');
+  $('#againBtn').classList.remove('hidden');$('#demoBtn').classList.remove('hidden');$('#backBtn').classList.add('hidden');
   $('#formView').classList.add('hidden');$('#resultsView').classList.remove('hidden');toTop();
 }
 
