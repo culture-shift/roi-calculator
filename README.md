@@ -6,13 +6,13 @@ HubSpot's public Forms API, and the result is encoded in the share link.
 
 ## Files
 
-- `index.html` — the whole app (markup, styles, logic, calculation)
+- `public/index.html` — the whole app (markup, styles, logic, calculation)
 - `wrangler.jsonc` — Cloudflare Workers static-assets config
-- `_headers` — security headers served with the page
+- `public/_headers` — security headers served with the page
 
 ## Before it captures leads
 
-Open `index.html`, find the `CONFIG` block near the top of the `<script>`, and paste the
+Open `public/index.html`, find the `CONFIG` block near the top of the `<script>`, and paste the
 two **public** HubSpot IDs (the same portal/form pair used on the marketing site):
 
 ```js
@@ -38,6 +38,6 @@ Static assets only, no server. Either:
   `Culture Shift - ROI Calculator v3.xlsx`). The underlying model assumptions are due a
   separate review.
 - The fonts load from Google Fonts (DM Sans). To use the licensed Circular font, add the
-  files and point `index.html` at them, then tighten `_headers` accordingly.
+  files and point `public/index.html` at them, then tighten `public/_headers` accordingly.
 - For strict CSP without `'unsafe-inline'` on scripts, move the inline `<script>` into a
-  separate `app.js` and update `_headers`.
+  separate `app.js` and update `public/_headers`.
