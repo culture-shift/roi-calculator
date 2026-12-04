@@ -8,5 +8,8 @@
     "directory": "./public",
     // Every unknown path returns index.html so /?#r=... share links resolve.
     "not_found_handling": "single-page-application"
-  }
+  },
+  // Required by `wrangler preview`, which Workers Builds runs for PR branches.
+  // Empty is fine; assets and settings stay at the top level.
+  "previews": {}
 }
