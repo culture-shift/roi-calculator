@@ -45,8 +45,9 @@ button{font-family:inherit;cursor:pointer}
 .cols{position:relative;z-index:1;width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,486px);gap:clamp(24px,5vw,72px);align-items:center}
 @media(max-width:940px){.cols{grid-template-columns:minmax(0,1fr);max-width:520px;margin:0 auto}.glow{opacity:.85}}
 .lead h1{font-size:clamp(40px,6vw,64px);letter-spacing:-.01em;margin-bottom:22px}
-.lead p{font-size:clamp(17px,2vw,20px);line-height:1.55;color:var(--ink);max-width:34ch;margin:0 0 16px}
+.lead p{font-size:16px;line-height:24px;color:var(--ink);max-width:34ch;margin:0 0 16px}
 .lead p:last-child{margin-bottom:0}
+@media(min-width:640px){.lead p{font-size:18px;line-height:28px}}
 @media(max-width:940px){.lead p{max-width:46ch}}
 .card{background:#fff;border-radius:10px;padding:clamp(24px,3vw,34px);box-shadow:0 24px 60px -18px rgba(56,51,81,.28),0 8px 20px -12px rgba(56,51,81,.18)}
 .card h2{font-size:24px;font-weight:700;margin-bottom:22px}
